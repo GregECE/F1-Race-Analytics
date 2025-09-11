@@ -9,7 +9,6 @@ module.exports = {
     const pathname = route.pathname
     const params = qs.parse(route.query)
 
-    // Route racine
     if (pathname === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html' })
       res.write('<h1>Bienvenue !</h1>')
@@ -22,7 +21,6 @@ module.exports = {
       res.write('</ul>')
       res.end()
 
-    // Route /hello
     } else if (pathname === '/hello' && 'name' in params) {
       const name = params['name']
       res.writeHead(200, { 'Content-Type': 'text/html' })
@@ -35,9 +33,7 @@ module.exports = {
       }
       res.end()
 
-    // Route /about, on affiche le contenu JSON
     } else if (pathname === '/about') {
-      // On charge le fichier about.json
       const filePath = path.join(__dirname, 'content', 'about.json')
 
       fs.readFile(filePath, 'utf8', (err, data) => {
@@ -53,14 +49,12 @@ module.exports = {
         res.end()
       })
 
-    // Route dynamique : /quelquechose => cherche quelquechose.json dans content/
     } else if (/^\/[\w-]+$/.test(pathname)) {
-      const fileName = pathname.slice(1) + '.json'  // enlève le slash
+      const fileName = pathname.slice(1) + '.json'  
       const filePath = path.join(__dirname, 'content', fileName)
 
       fs.readFile(filePath, 'utf8', (err, data) => {
         if (err) {
-          // Fichier JSON non trouvé : 404
           res.writeHead(404, { 'Content-Type': 'text/plain' })
           res.write('404 Not Found')
           res.end()
@@ -72,7 +66,6 @@ module.exports = {
         res.end()
       })
 
-    // Toutes les autres routes : 404
     } else {
       res.writeHead(404, { 'Content-Type': 'text/plain' })
       res.write('404 Not Found')
