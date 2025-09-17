@@ -8,9 +8,10 @@
     "start": "node index.js",
     "dev": "nodemon index.js"
   },
-  "author": "",
+  "author": "Maxime Souridn",
+  "contributors": "Grégoire Marchal",
   "license": "ISC",
-  "dependencies": {
+  "devDependencies": {
     "nodemon": "^3.1.10"
   }
 }
