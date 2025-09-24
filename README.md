@@ -1,4 +1,4 @@
-# Lab2 - Web API with REST & Express.js
+# Lab3 - Web API with REST & Express.js
 
 **Team Members**  
 - Maxime Sourdin : maxime.sourdin@edu.ece.fr  
