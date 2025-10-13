@@ -1,0 +1,33 @@
+/* Conteneur principal */
+.container {
+  max-width: 600px;
+  margin: 3rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Titre pilote */
+.title {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #222;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Paragraphes */
+.info {
+  margin-bottom: 0.8rem;
+  line-height: 1.5;
+}
+
+/* Liens */
+.link {
+  color: #0070f3;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}

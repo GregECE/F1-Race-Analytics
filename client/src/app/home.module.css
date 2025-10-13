@@ -1,0 +1,73 @@
+/* Conteneur principal de la page */
+.container {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+/* Titre principal */
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #222;
+}
+
+/* Introduction */
+.intro {
+  font-size: 1.1rem;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.8;
+}
+
+/* Groupe de boutons */
+.buttonGroup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+/* Boutons */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btnRed {
+  background-color: #dc2626;
+  color: #fff;
+}
+
+.btnRed:hover {
+  background-color: #b91c1c;
+}
+
+.btnDark {
+  background-color: #333;
+  color: #fff;
+}
+
+.btnDark:hover {
+  background-color: #111;
+}
+
+/* Conteneur image */
+.imageContainer {
+  margin-top: 3rem;
+}
+
+.imageContainer img {
+  max-width: 700px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+}
+
