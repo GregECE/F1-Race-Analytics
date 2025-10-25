@@ -25,9 +25,6 @@
 
 /* Liens */
 .link {
-  color: #0070f3;
+  color: #000; 
   text-decoration: none;
-}
-.link:hover {
-  text-decoration: underline;
 }
