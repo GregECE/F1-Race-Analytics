@@ -76,12 +76,6 @@ export default function DriversPage() {
           </li>
         ))}
       </ul>
-
-      <blockquote className="quote">
-        "To achieve anything in this game, you must be prepared to dabble in the boundary of disaster."
-        <br />
-        <span className="quote-author">— Stirling Moss</span>
-      </blockquote>
     </div>
   );
 }

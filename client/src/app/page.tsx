@@ -24,12 +24,6 @@ export default function HomePage() {
         <img src="/circuit.jpg" alt="Circuit F1" />
       </div>
 
-      <blockquote className="quote">
-        "Aerodynamics are for people who can’t build engines."
-        <br />
-        <span className="quote-author">— Enzo Ferrari</span>
-      </blockquote>
-
     </div>
   );
 }
