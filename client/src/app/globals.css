@@ -111,3 +111,10 @@ footer {
   font-weight: 600;
   color: #222;
 }
+
+.quotes-footer {
+  background-color: transparent; 
+  border-top-width: 0;           
+  color: inherit;                
+  padding: 1rem 0;
+}

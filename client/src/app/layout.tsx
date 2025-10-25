@@ -3,6 +3,7 @@ import Header from "../../components/Header";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import type { Metadata } from "next";
+import QuoteFooter from "../../components/QuotesFooter";
 
 export const metadata: Metadata = {
   title: "My Blog",
@@ -20,6 +21,7 @@ export default function RootLayout({
         <Header />
         <Nav />
         <main style={{ padding: "1rem" }}>{children}</main>
+        <QuoteFooter />
         <Footer />
       </body>
     </html>
