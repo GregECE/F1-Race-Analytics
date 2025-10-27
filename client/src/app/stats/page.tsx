@@ -1,85 +1,191 @@
-"use client"; // Permet d'indiquer a Next.js que ce composant doit s'utiliser dans le navigateur, et donc pas sur le serveur
+"use client";
 
 import { useEffect, useState } from "react";
-import { getRaceResults } from "@/lib/api";
+import { getDriverStandings, getConstructorStandings } from "@/lib/api";
+import styles from "./stats.module.css";
 
-import styles from "./stats.module.css" // Importation des styles spécifiques à cette page
+type Mode = "drivers" | "constructors"; // création d'un type personnalisé pour choisir le mode entre pilotes et écuries
 
-export default function StatsPage() {
-  const [year, setYear] = useState("2025");
-  const [races, setRaces] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+/* Creation des différents états pour stocker les différentes données nécessaires au fonctionnement de la page */
+export default function StatistiquePage() {
+  const [mode, setMode] = useState<Mode>("drivers");
+  const [data, setData] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [startYear, setStartYear] = useState(2021);
+  const [endYear, setEndYear] = useState(2024);
 
   useEffect(() => {
-    async function fetchRaces() {
+    async function fetchData() {
       try {
         setLoading(true);
         setError(null);
-        const data = await getRaceResults(year);
-        setRaces(data);
-      } catch {
-        setError("Impossible de récupérer les données de l’API.");
+
+        const years = Array.from(
+          { length: endYear - startYear + 1 },
+          (_, i) => startYear + i
+        );
+
+        const results: Record<string, any> = {}; // Stocke les résultats des pilotes ou écuries
+        const batchSize = 5; // Va permettre d'accelerer les requêtes en les groupant par 5
+
+        /* Divise les années en lots pour limiter le nombre de requêtes simultanées, pour eviter de surcharger l'API */
+        for (let i = 0; i < years.length; i += batchSize) {
+          const batch = years.slice(i, i + batchSize);
+
+          const responses = await Promise.allSettled(
+            batch.map((year) =>
+              mode === "drivers"
+                ? getDriverStandings(String(year))
+                : getConstructorStandings(String(year))
+            )
+          );
+
+          responses.forEach((res) => {
+            if (res.status === "fulfilled") {
+              res.value.forEach((item: any) => {
+                const name =
+                  mode === "drivers"
+                    ? `${item.Driver.givenName} ${item.Driver.familyName}`
+                    : item.Constructor.name;
+
+                if (!results[name]) {
+                  results[name] = { name, wins: 0, seasons: 0 };
+                }
+
+                results[name].wins += parseInt(item.wins);
+                results[name].seasons += 1;
+              });
+            }
+          });
+
+          setProgress(Math.round(((i + batch.length) / years.length) * 100));
+        }
+
+        const sorted = Object.values(results).sort(
+          (a: any, b: any) => b.wins - a.wins
+        );
+        setData(sorted.slice(0, 10));
+      } catch (e) {
+        console.error(e);
+        setError("Impossible de charger les statistiques globales.");
       } finally {
         setLoading(false);
       }
     }
-    fetchRaces();
-  }, [year]);
+
+    fetchData();
+  }, [mode, startYear, endYear]);
+
+  const maxWins = Math.max(...data.map((d) => d.wins || 0), 1);
 
   return (
-    <div className={`${styles.page} container`}>
-      <h1 className="text-3xl font-bold text-center mb-6 text-gray-800">
-        Résultats de la saison {year}
-      </h1>
+    <div className="page">
+      <h1>Bilan des victoires</h1>
 
-      <div className="flex justify-center mb-6">
-        <select
-          value={year}
-          onChange={(e) => setYear(e.target.value)}
-          className="border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
-        >
-          {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
-            <option key={y} value={y.toString()}>
-              {y}
-            </option>
-          ))}
-        </select>
+      {/* Choix de l'utilisateur entre Pilote et Écurie et sur les saisons qu'il souhaite pour le bilan */}
+      <div className={styles.controls}>
+        <div className={styles.modeSwitch}>
+          <button
+            className={`${styles.switchBtn} ${mode === "drivers" ? styles.active : ""}`}
+            onClick={() => setMode("drivers")}
+          >
+            Pilotes
+          </button>
+          <button
+            className={`${styles.switchBtn} ${mode === "constructors" ? styles.active : ""}`}
+            onClick={() => setMode("constructors")}
+          >
+            Écuries
+          </button>
+        </div>
+
+        <div className="select-year">
+          <label>
+            De :
+            <select
+              value={startYear}
+              onChange={(e) => setStartYear(parseInt(e.target.value))}
+            >
+              {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            à :
+            <select
+              value={endYear}
+              onChange={(e) => setEndYear(parseInt(e.target.value))}
+            >
+              {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
-      {loading && <p className="text-center text-gray-500">Chargement...</p>}
-      {error && <p className="text-center text-red-600">{error}</p>}
-
-      {!loading && !error && (
-        <div className={styles.tableWrapper}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Grand Prix</th>
-                <th>Date</th>
-                <th>Vainqueur</th>
-                <th>Écurie</th>
-                <th>Circuit</th>
-              </tr>
-            </thead>
-            <tbody>
-              {races.map((race) => (
-                <tr key={race.round}>
-                  <td> {race.raceName}</td>
-                  <td> {race.date}</td>
-                  <td>
-                    {race.Results[0].Driver.givenName}{" "}
-                    {race.Results[0].Driver.familyName}
-                  </td>
-                  <td> 
-                    {race.Results[0].Constructor.name}
-                  </td>
-                  <td> {race.Circuit.circuitName}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {/* Chargement */}
+      {loading && (
+        <div className={styles.loadingBox}>
+          <p className={styles.info}>Chargement des données...</p>
         </div>
+      )}
+
+      {error && <p className={styles.error}>{error}</p>}
+
+      {/* Affichage des résultats une fois le chargement terminé */}
+      {!loading && !error && data.length > 0 && (
+        <>
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Victoires</th>
+                  <th>Saisons</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((row) => (
+                  <tr key={row.name}>
+                    <td>{row.name}</td>
+                    <td>{row.wins}</td>
+                    <td>{row.seasons}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className={styles.chartTitle}>
+            Graphique de comparaison en fonction du nombre de victoires
+          </h2>
+
+          <div className={styles.chartContainer}>
+            <div className={styles.barChart}>
+              {data.map((row) => (
+                <div key={row.name} className={styles.barRow}>
+                  <span className={styles.barLabel}>{row.name}</span>
+                  <div className={styles.barOuter}>
+                    <div
+                      className={styles.barFill}
+                      style={{ width: `${(row.wins / maxWins) * 100}%` }}
+                    >
+                      <span className={styles.barValue}>{row.wins}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
       )}
     </div>
   );

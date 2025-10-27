@@ -1,7 +1,38 @@
-.page {
-  text-align: center;
-  padding: 3rem 1rem;
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
 }
+
+.modeSwitch {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.switchBtn {
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.switchBtn:hover {
+  background-color: #e0e0e0;
+}
+
+.active {
+  background-color: #0070f3;
+  color: #fff;
+  border-color: #005bb5;
+}
+
+/* css pour l'affichage du tableau avec les résultats des victoires */
 
 .tableWrapper {
   overflow-x: auto;
@@ -13,8 +44,8 @@
   border-collapse: collapse;
   border: 1px solid #ddd;
   background-color: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 .table th,
@@ -31,4 +62,79 @@
 
 .table tr:hover {
   background-color: #f5f5f5;
+}
+
+.chartTitle {
+  margin-top: 3rem;
+  font-size: 1.4rem;
+  color: #222;
+  font-weight: 600;
+}
+
+.chartContainer {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+/* css pour l'affichage du graphique avec les résultats des victoires */
+.barChart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barLabel {
+  flex: 0 0 150px;
+  font-size: 0.9rem;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barOuter {
+  flex: 1;
+  background: #f3f3f3;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 24px;
+}
+
+.barFill {
+  height: 100%;
+  background: #e11d48;
+  border-radius: 8px 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: #fff;
+  font-size: 0.8rem;
+  padding-right: 6px;
+  transition: width 0.5s ease;
+}
+
+.barValue {
+  font-weight: bold;
+}
+
+
+/*   Css pour message   */
+
+.info {
+  color: #666;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 500;
+  margin-top: 1rem;
 }

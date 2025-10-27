@@ -28,3 +28,23 @@ export async function getRaceResults(year: string ) {
   const data = await res.json();
   return data.MRData.RaceTable.Races;
 }
+
+// On charge le classement des pilotes pour une année donnée
+export async function getDriverStandings(year: string) {
+  const res = await fetch(`https://api.jolpi.ca/ergast/f1/${year}/driverStandings.json`);
+  if (!res.ok) {
+    throw new Error(`Erreur lors du chargement du classement pilotes ${year}`);
+  }
+  const data = await res.json();
+  return data.MRData.StandingsTable.StandingsLists[0]?.DriverStandings || [];
+}
+
+// La fonction récupère le classement des écuries pour la saison demandée
+export async function getConstructorStandings(year: string) {
+  const res = await fetch(`https://api.jolpi.ca/ergast/f1/${year}/constructorStandings.json`);
+  if (!res.ok) {
+    throw new Error(`Erreur lors du chargement du classement écuries ${year}`);
+  }
+  const data = await res.json();
+  return data.MRData.StandingsTable.StandingsLists[0]?.ConstructorStandings || [];
+}

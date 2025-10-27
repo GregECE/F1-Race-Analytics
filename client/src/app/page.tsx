@@ -15,7 +15,10 @@ export default function HomePage() {
         <a href="/drivers"  className={`${styles.btn} ${styles.btnRed}`}>
           Voir les pilotes
         </a>
-        <a href="/stats" className={`${styles.btn} ${styles.btnDark}`}>
+        <a href="/results" className={`${styles.btn} ${styles.btnDark}`}>
+          Voir les résultats des courses
+        </a>
+        <a href="/stats" className={`${styles.btn} ${styles.btnBlue}`}>
           Statistiques & Graphiques
         </a>
       </div>

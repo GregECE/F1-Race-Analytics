@@ -31,31 +31,29 @@ export default function DriversPage() {
   }, [year]);
 
   return (
-    <div className={styles.page}>
-      <h2 className="text-3xl font-bold mb-6">Liste des pilotes - Saison {year}</h2>
+    <div className="page">
+      <h1>Liste des pilotes - Saison {year}</h1>
 
       {/* Sélecteur d'année */}
-      <div className={styles.yearSelect}>
-        <label htmlFor="year" className="mr-3 font-medium text-gray-700">
+      <div className="select-year">
+        <label>
           Choisir une année :
+          <select
+            value={year}
+            onChange={(e) => setYear(e.target.value)}
+          >
+            {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
         </label>
-        <select
-          id="year"
-          value={year}
-          onChange={(e) => setYear(e.target.value)}
-          className="border rounded-md px-3 py-2 text-gray-700 bg-white shadow-sm focus:outline-none focus:ring focus:ring-red-400"
-        >
-          {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-        </select>
       </div>
 
       {/* Affichage de l’état */}
-      {loading && <p className="text-gray-500">Chargement des pilotes...</p>}
-      {error && <p className="text-red-600">{error}</p>}
+      {loading && <p>Chargement des pilotes...</p>}
+      {error && <p>{error}</p>}
 
       {/* Liste des pilotes */}
       <ul className={styles.list}>
@@ -68,8 +66,8 @@ export default function DriversPage() {
               <h3 className="text-xl font-semibold text-gray-800 mb-2">
                 {driver.givenName} {driver.familyName}
               </h3>
-              <p className="text-gray-600">Nationalité : {driver.nationality}</p>
-              <p className="text-gray-500 text-sm">
+              <p>Nationalité : {driver.nationality}</p>
+              <p>
                 Code : {driver.code || "N/A"}
               </p>
             </a>

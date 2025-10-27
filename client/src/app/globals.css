@@ -24,8 +24,7 @@ main {
 }
 
 /* css pour les titres */
-h1,
-h2 {
+h1{
   text-align: center;
   color: #222;
 }
@@ -95,6 +94,33 @@ footer {
 
 .bold {
   font-weight: 600;
+}
+/* pour avoir le meme style sur chaque page*/
+.page {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+/* css pour la sélection de l'année */
+.select-year {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.select-year select {
+  margin-left: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.select-year select:hover {
+  border-color: #0070f3;
 }
 
 /* css pour les citations*/
