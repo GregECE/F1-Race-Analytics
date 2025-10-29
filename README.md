@@ -1,4 +1,4 @@
-# Lab4 - Getting started with React and Next.js
+# Project - F1 Race Analytics (React & Next.js)
 
 **Team Members**  
 - Maxime Sourdin : maxime.sourdin@edu.ece.fr  
@@ -8,9 +8,16 @@
 
 ## Short Description
 
-The goal of this lab is to initialize a Next.js application and build the skeleton of a blogging website.  
-This includes creating basic pages, shared components, and implementing dynamic routing using React and Next.js.
+The goal of this project is to **build a complete Formula 1 web platform** using **React**, **Next.js**, and a **database with authentication**.  
 
+The web application allows users to:
+- Visualize **Formula 1 statistics** for drivers and constructors  
+- Filter results by **year range** and compare multiple seasons  
+- Switch between **drivers** and **constructors** modes  
+- **Create an account**, **log in**, and **write and publish F1-related articles**
+- View interactive **ranking tables** and **charts** of wins  
+
+The site is **deployed on Vercel** : [here](https://webtech-204.vercel.app/).
 
 ---
 
@@ -20,27 +27,30 @@ This includes creating basic pages, shared components, and implementing dynamic 
 - **npm** or another Node.js package manager
 - **Next.js**
 
+Optional but recommended:
+
+- **Nodemon** for automatic server restarts during development
+
+
 
 ## Usage instructions
 
 ### Start the server
 
+During development, you can use **nodemon** to automatically restart the server when files change:
 
 ```bash
-cd client
-
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
+Or start the server normally with:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm start
+```
 
-### Vercel Preview
+The server will run at: [http://localhost:3000](http://localhost:3000)
 
-Our project is also visible [here](https://webtech-204.vercel.app/).
+## Deployment
+
+The project is deployed on **Vercel** : [https://webtech-204.vercel.app/](https://webtech-204.vercel.app/)
