@@ -59,13 +59,13 @@ export default function QuotesFooter() {
   const q = QUOTES[index];
 
   return (
-    <footer className="quotes-footer">
+    <div className="quotes-footer">
       <div className="container">
         <div className="quote">
           “{q.text}”
           {q.author ? <span className="quote-author">{q.author}</span> : null}
         </div>
       </div>
-    </footer>
+    </div>
   );
 }

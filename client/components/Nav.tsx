@@ -4,11 +4,11 @@ import Link from "next/link";
 
 export default function Nav() {
   return (
-    <nav style={{ padding: "1rem", borderBottom: "1px solid #ccc" }}>
+    <nav>
       <Link href="/">Home</Link> |{" "}
-      <Link href="/about">About</Link> |{" "}
-      <Link href="/contacts">Contacts</Link> |{" "}
-      <Link href="/articles">Articles</Link>
+      <Link href="/drivers">Les pilotes</Link> |{" "}
+      <Link href="/results">Résultats des courses</Link> |{" "}
+      <Link href="/stats">Statistiques & Graphiques</Link> |{" "}
     </nav>
   );
 }
