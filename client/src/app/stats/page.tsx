@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getDriverStandings, getConstructorStandings } from "@/lib/api";
 import styles from "./stats.module.css";
+import ProtectedRoute from "../../../components/ProtectedRoute";
 
 type Mode = "drivers" | "constructors"; // création d'un type personnalisé pour choisir le mode entre pilotes et écuries
 
@@ -81,6 +82,7 @@ export default function StatistiquePage() {
   const maxWins = Math.max(...data.map((d) => d.wins || 0), 1);
 
   return (
+    <ProtectedRoute>
     <div className="page">
       <h1>Bilan des victoires</h1>
 
@@ -188,5 +190,6 @@ export default function StatistiquePage() {
         </>
       )}
     </div>
+    </ProtectedRoute>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getRaceResults } from "@/lib/api";
+import ProtectedRoute from "../../../components/ProtectedRoute";
 
 import styles from "./results.module.css"; // Importation des styles spécifiques à cette page
 
@@ -28,6 +29,7 @@ export default function StatsPage() {
   }, [year]);
 
   return (
+    <ProtectedRoute>
     <div className="page">
       <h1>Résultats de la saison {year}</h1>
 
@@ -82,5 +84,6 @@ export default function StatsPage() {
         </div>
       )}
     </div>
+    </ProtectedRoute>
   );
 }

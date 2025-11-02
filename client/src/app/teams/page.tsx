@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import styles from "./teams.module.css";
+import ProtectedRoute from "../../../components/ProtectedRoute";
 
 export default function TeamsPage() {
   const [year, setYear] = useState<string>("2025");
@@ -53,6 +54,7 @@ export default function TeamsPage() {
   standings.forEach((s: any) => standingMap.set(s?.Constructor?.constructorId, s));
 
   return (
+    <ProtectedRoute>
     <div className={styles.page}>
       <h1>Liste des équipes - Saison {year}</h1>
 
@@ -97,5 +99,6 @@ export default function TeamsPage() {
         })}
       </ul>
     </div>
+    </ProtectedRoute>
   );
 }

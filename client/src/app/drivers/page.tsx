@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import styles from "./driver.module.css"
+import ProtectedRoute from "../../../components/ProtectedRoute";
 
 export default function DriversPage() {
   const [year, setYear] = useState("2025");
@@ -31,6 +32,7 @@ export default function DriversPage() {
   }, [year]);
 
   return (
+    <ProtectedRoute>
     <div className="page">
       <h1>Liste des pilotes - Saison {year}</h1>
 
@@ -75,5 +77,6 @@ export default function DriversPage() {
         ))}
       </ul>
     </div>
+    </ProtectedRoute>
   );
 }
