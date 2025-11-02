@@ -48,3 +48,18 @@ export async function getConstructorStandings(year: string) {
   const data = await res.json();
   return data.MRData.StandingsTable.StandingsLists[0]?.ConstructorStandings || [];
 }
+
+
+export async function fetchConstructors(year = "current") {
+  const res = await fetch(`https://api.jolpi.ca/ergast/f1/${year}/constructors.json`);
+  if (!res.ok) throw new Error("Erreur lors du chargement des constructors");
+  const data = await res.json();
+  return data.MRData;
+}
+
+export async function fetchConstructorStandings(year = "current") {
+  const res = await fetch(`https://api.jolpi.ca/ergast/f1/${year}/constructorStandings.json`);
+  if (!res.ok) throw new Error("Erreur lors du chargement des constructorStandings");
+  const data = await res.json();
+  return data.MRData;
+}
