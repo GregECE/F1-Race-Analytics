@@ -3,11 +3,11 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: #f0f2f5;
+  background: #0f0f0f;
 }
 
 .loginBox {
-  background: white;
+  background: #0f0f0f;
   padding: 40px;
   border-radius: 10px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
@@ -31,7 +31,7 @@
 .formButton {
   width: 100%;
   padding: 12px;
-  background-color: #4caf50;
+  background-color: #e10600;
   border: none;
   color: white;
   font-size: 16px;
@@ -41,7 +41,7 @@
 }
 
 .formButton:hover {
-  background-color: #45a049;
+  background-color: #e10600;
 }
 
 .error {
