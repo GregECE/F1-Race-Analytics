@@ -1,12 +1,10 @@
-"use client"; 
+"use client";
 
 import { useEffect, useState } from "react";
 import { getRaceResults } from "@/lib/api";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 
-import styles from "./results.module.css"; // Importation des styles spécifiques à cette page
-
-export default function StatsPage() {
+export default function ResultsPage() {
   const [year, setYear] = useState("2025");
   const [races, setRaces] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -30,60 +28,66 @@ export default function StatsPage() {
 
   return (
     <ProtectedRoute>
-    <div className="page">
-      <h1>Résultats de la saison {year}</h1>
+      <div className="min-h-screen bg-[#0f0f0f] text-gray-100 px-6 py-12">
+        <h1 className="text-3xl md:text-4xl font-[Orbitron,sans-serif] text-[#e10600] text-center mb-8 uppercase tracking-wide">
+          Résultats de la saison {year}
+        </h1>
 
-      {/* Sélecteur d'année */}
-      <div className="select-year">
-        <label>Choisir une année :
-          <select
-            value={year}
-            onChange={(e) => setYear(e.target.value)}
-          >
-            {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      {/* États de chargement / erreur */}
-      {loading && <p>Chargement...</p>}
-      {error && <p>{error}</p>}
-
-      {/* Tableau des résultats */}
-      {!loading && !error && (
-        <div className={styles.tableWrapper}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Grand Prix</th>
-                <th>Date</th>
-                <th>Vainqueur</th>
-                <th>Écurie</th>
-                <th>Circuit</th>
-              </tr>
-            </thead>
-            <tbody>
-              {races.map((race) => (
-                <tr key={race.round}>
-                  <td>{race.raceName}</td>
-                  <td>{race.date}</td>
-                  <td>
-                    {race.Results[0].Driver.givenName}{" "}
-                    {race.Results[0].Driver.familyName}
-                  </td>
-                  <td>{race.Results[0].Constructor.name}</td>
-                  <td>{race.Circuit.circuitName}</td>
-                </tr>
+        {/* Sélecteur d’année */}
+        <div className="flex justify-center mb-8">
+          <label className="text-gray-200">
+            Choisir une année :
+            <select
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+              className="ml-2 bg-[#1a1a1a] border border-gray-700 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e10600]"
+            >
+              {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
               ))}
-            </tbody>
-          </table>
+            </select>
+          </label>
         </div>
-      )}
-    </div>
+
+        {/* États */}
+        {loading && <p className="text-center text-gray-400">Chargement...</p>}
+        {error && <p className="text-center text-red-500">{error}</p>}
+
+        {!loading && !error && (
+          <div className="overflow-x-auto mt-6">
+            <table className="w-full border border-[#333] bg-[#1a1a1a] text-[#f5f5f5] rounded-lg shadow-md font-[Orbitron,sans-serif] text-sm md:text-base">
+              <thead>
+                <tr className="bg-[#222] text-[#e10600] uppercase tracking-wider border-b-2 border-[#e10600]">
+                  <th className="p-3 text-left">Grand Prix</th>
+                  <th className="p-3 text-left">Date</th>
+                  <th className="p-3 text-left">Vainqueur</th>
+                  <th className="p-3 text-left">Écurie</th>
+                  <th className="p-3 text-left">Circuit</th>
+                </tr>
+              </thead>
+              <tbody>
+                {races.map((race) => (
+                  <tr
+                    key={race.round}
+                    className="hover:bg-[#2c2c2c] transition-colors duration-200"
+                  >
+                    <td className="p-3">{race.raceName}</td>
+                    <td className="p-3">{race.date}</td>
+                    <td className="p-3">
+                      {race.Results[0].Driver.givenName}{" "}
+                      {race.Results[0].Driver.familyName}
+                    </td>
+                    <td className="p-3">{race.Results[0].Constructor.name}</td>
+                    <td className="p-3">{race.Circuit.circuitName}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </ProtectedRoute>
   );
 }

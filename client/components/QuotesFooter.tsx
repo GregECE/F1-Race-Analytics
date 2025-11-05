@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useState } from "react";
 
 const QUOTES: { text: string; author?: string }[] = [
@@ -32,15 +33,15 @@ const QUOTES: { text: string; author?: string }[] = [
   { text: "Every race is a new beginning.", author: "Fernando Alonso" },
   { text: "A driver’s mind must be sharper than his tires.", author: "Max Verstappen" },
 ];
-
 export default function QuotesFooter() {
-  const [index, setIndex] = useState<number>(0);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     setIndex(Math.floor(Math.random() * QUOTES.length));
 
     const now = Date.now();
     const msToNextMinute = 60000 - (now % 60000);
+
     const advance = () => setIndex((i) => (i + 1) % QUOTES.length);
 
     const t = setTimeout(() => {
@@ -59,11 +60,13 @@ export default function QuotesFooter() {
   const q = QUOTES[index];
 
   return (
-    <div className="quotes-footer">
-      <div className="container">
-        <div className="quote">
+    <div className="py-4">
+      <div className="text-center">
+        <div className="italic text-[#f5f5f5]">
           “{q.text}”
-          {q.author ? <span className="quote-author">{q.author}</span> : null}
+          {q.author && (
+            <span className="block mt-2 font-bold text-[#e10600]">{q.author}</span>
+          )}
         </div>
       </div>
     </div>

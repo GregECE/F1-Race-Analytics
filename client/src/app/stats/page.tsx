@@ -2,12 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { getDriverStandings, getConstructorStandings } from "@/lib/api";
-import styles from "./stats.module.css";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 
-type Mode = "drivers" | "constructors"; // création d'un type personnalisé pour choisir le mode entre pilotes et écuries
+type Mode = "drivers" | "constructors";
 
-/* Creation des différents états pour stocker les différentes données nécessaires au fonctionnement de la page */
 export default function StatistiquePage() {
   const [mode, setMode] = useState<Mode>("drivers");
   const [data, setData] = useState<any[]>([]);
@@ -22,19 +20,12 @@ export default function StatistiquePage() {
       try {
         setLoading(true);
         setError(null);
+        const years = Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i);
+        const results: Record<string, any> = {};
+        const batchSize = 5;
 
-        const years = Array.from(
-          { length: endYear - startYear + 1 },
-          (_, i) => startYear + i
-        );
-
-        const results: Record<string, any> = {}; // Stocke les résultats des pilotes ou écuries
-        const batchSize = 5; // Va permettre d'accelerer les requêtes en les groupant par 5
-
-        /* Divise les années en lots pour limiter le nombre de requêtes simultanées, pour eviter de surcharger l'API */
         for (let i = 0; i < years.length; i += batchSize) {
           const batch = years.slice(i, i + batchSize);
-
           const responses = await Promise.allSettled(
             batch.map((year) =>
               mode === "drivers"
@@ -50,26 +41,18 @@ export default function StatistiquePage() {
                   mode === "drivers"
                     ? `${item.Driver.givenName} ${item.Driver.familyName}`
                     : item.Constructor.name;
-
-                if (!results[name]) {
-                  results[name] = { name, wins: 0, seasons: 0 };
-                }
-
+                if (!results[name]) results[name] = { name, wins: 0, seasons: 0 };
                 results[name].wins += parseInt(item.wins);
                 results[name].seasons += 1;
               });
             }
           });
-
           setProgress(Math.round(((i + batch.length) / years.length) * 100));
         }
 
-        const sorted = Object.values(results).sort(
-          (a: any, b: any) => b.wins - a.wins
-        );
+        const sorted = Object.values(results).sort((a: any, b: any) => b.wins - a.wins);
         setData(sorted.slice(0, 10));
-      } catch (e) {
-        console.error(e);
+      } catch {
         setError("Impossible de charger les statistiques globales.");
       } finally {
         setLoading(false);
@@ -83,113 +66,118 @@ export default function StatistiquePage() {
 
   return (
     <ProtectedRoute>
-    <div className="page">
-      <h1>Bilan des victoires</h1>
+      <div className="min-h-screen bg-neutral-950 text-gray-100 p-6 font-[Orbitron]">
+        <h1 className="text-3xl font-bold text-center text-red-600 uppercase mb-8">
+          Bilan des victoires
+        </h1>
 
-      {/* Choix de l'utilisateur entre Pilote et Écurie et sur les saisons qu'il souhaite pour le bilan */}
-      <div className={styles.controls}>
-        <div className={styles.modeSwitch}>
-          <button
-            className={`${styles.switchBtn} ${mode === "drivers" ? styles.active : ""}`}
-            onClick={() => setMode("drivers")}
-          >
-            Pilotes
-          </button>
-          <button
-            className={`${styles.switchBtn} ${mode === "constructors" ? styles.active : ""}`}
-            onClick={() => setMode("constructors")}
-          >
-            Écuries
-          </button>
-        </div>
-
-        <div className="select-year">
-          <label>
-            De :
-            <select
-              value={startYear}
-              onChange={(e) => setStartYear(parseInt(e.target.value))}
+        {/* Contrôles */}
+        <div className="flex flex-col items-center gap-6 mb-8">
+          <div className="flex justify-center gap-4">
+            <button
+              className={`px-4 py-2 rounded-lg font-semibold border transition-all duration-200 ${
+                mode === "drivers"
+                  ? "bg-red-600 border-red-700 text-white shadow-lg"
+                  : "bg-neutral-800 border-neutral-600 hover:bg-neutral-700"
+              }`}
+              onClick={() => setMode("drivers")}
             >
-              {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            à :
-            <select
-              value={endYear}
-              onChange={(e) => setEndYear(parseInt(e.target.value))}
+              Pilotes
+            </button>
+            <button
+              className={`px-4 py-2 rounded-lg font-semibold border transition-all duration-200 ${
+                mode === "constructors"
+                  ? "bg-red-600 border-red-700 text-white shadow-lg"
+                  : "bg-neutral-800 border-neutral-600 hover:bg-neutral-700"
+              }`}
+              onClick={() => setMode("constructors")}
             >
-              {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-      </div>
-
-      {/* Chargement */}
-      {loading && (
-        <div className={styles.loadingBox}>
-          <p className={styles.info}>Chargement des données...</p>
-        </div>
-      )}
-
-      {error && <p className={styles.error}>{error}</p>}
-
-      {/* Affichage des résultats une fois le chargement terminé */}
-      {!loading && !error && data.length > 0 && (
-        <>
-          <div className={styles.tableWrapper}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Nom</th>
-                  <th>Victoires</th>
-                  <th>Saisons</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.map((row) => (
-                  <tr key={row.name}>
-                    <td>{row.name}</td>
-                    <td>{row.wins}</td>
-                    <td>{row.seasons}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              Écuries
+            </button>
           </div>
 
-          <h2 className={styles.chartTitle}>
-            Graphique de comparaison en fonction du nombre de victoires
-          </h2>
+          <div className="flex gap-4 items-center">
+            <label>
+              De :
+              <select
+                value={startYear}
+                onChange={(e) => setStartYear(parseInt(e.target.value))}
+                className="ml-2 bg-neutral-800 text-gray-100 border border-neutral-600 rounded-md px-2 py-1"
+              >
+                {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              à :
+              <select
+                value={endYear}
+                onChange={(e) => setEndYear(parseInt(e.target.value))}
+                className="ml-2 bg-neutral-800 text-gray-100 border border-neutral-600 rounded-md px-2 py-1"
+              >
+                {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
 
-          <div className={styles.chartContainer}>
-            <div className={styles.barChart}>
+        {/* Chargement / erreur */}
+        {loading && <p className="text-center text-gray-300">Chargement des données...</p>}
+        {error && <p className="text-center text-red-600 font-semibold">{error}</p>}
+
+        {/* Tableau des résultats */}
+        {!loading && !error && data.length > 0 && (
+          <>
+            <div className="overflow-x-auto mt-6">
+              <table className="w-full border border-neutral-700 bg-neutral-900 text-gray-100 rounded-lg shadow-lg">
+                <thead>
+                  <tr className="bg-neutral-800 text-red-600 uppercase text-sm">
+                    <th className="py-3 px-4 text-left border-b border-red-600">Nom</th>
+                    <th className="py-3 px-4 text-left border-b border-red-600">Victoires</th>
+                    <th className="py-3 px-4 text-left border-b border-red-600">Saisons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.map((row) => (
+                    <tr
+                      key={row.name}
+                      className="hover:bg-neutral-800 transition-colors duration-150"
+                    >
+                      <td className="py-2 px-4">{row.name}</td>
+                      <td className="py-2 px-4">{row.wins}</td>
+                      <td className="py-2 px-4">{row.seasons}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Graphique */}
+            <h2 className="text-2xl text-center text-red-600 uppercase mt-12 mb-6">
+              Graphique des victoires
+            </h2>
+
+            <div className="flex flex-col gap-3 w-full max-w-3xl mx-auto">
               {data.map((row) => (
-                <div key={row.name} className={styles.barRow}>
-                  <span className={styles.barLabel}>{row.name}</span>
-                  <div className={styles.barOuter}>
+                <div key={row.name} className="flex items-center gap-4">
+                  <span className="flex-[0_0_150px] text-right text-sm truncate">{row.name}</span>
+                  <div className="flex-1 bg-neutral-700 h-6 rounded-md overflow-hidden">
                     <div
-                      className={styles.barFill}
+                      className="bg-red-600 h-full flex items-center justify-end text-xs text-white pr-2 transition-all duration-500"
                       style={{ width: `${(row.wins / maxWins) * 100}%` }}
                     >
-                      <span className={styles.barValue}>{row.wins}</span>
+                      {row.wins}
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
-        </>
-      )}
-    </div>
+          </>
+        )}
+      </div>
     </ProtectedRoute>
   );
 }

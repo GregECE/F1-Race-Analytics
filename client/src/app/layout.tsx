@@ -22,7 +22,7 @@ export default function RootLayout({
         <AuthProvider>
           <Header />
           <Nav />
-          <main style={{ padding: "1rem" }}>{children}</main>
+          <main className="p-4">{children}</main>
           <QuoteFooter />
           <Footer />
         </AuthProvider>
