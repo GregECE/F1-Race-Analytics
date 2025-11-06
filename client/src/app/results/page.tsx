@@ -1,8 +1,8 @@
 "use client";
 
+import ProtectedRoute from '../../../components/ProtectedRoute'
 import { useEffect, useState } from "react";
 import { getRaceResults } from "@/lib/api";
-import ProtectedRoute from "../../../components/ProtectedRoute";
 
 export default function ResultsPage() {
   const [year, setYear] = useState("2025");
@@ -28,6 +28,7 @@ export default function ResultsPage() {
 
   return (
     <ProtectedRoute>
+
       <div className="min-h-screen bg-[#0f0f0f] text-gray-100 px-6 py-12">
         <h1 className="text-3xl md:text-4xl font-[Orbitron,sans-serif] text-[#e10600] text-center mb-8 uppercase tracking-wide">
           Résultats de la saison {year}

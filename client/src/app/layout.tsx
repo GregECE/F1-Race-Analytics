@@ -4,7 +4,6 @@ import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import type { Metadata } from "next";
 import QuoteFooter from "../../components/QuotesFooter";
-import { AuthProvider } from "../context/AuthContext"; 
 
 export const metadata: Metadata = {
   title: "My Blog",
@@ -19,13 +18,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <AuthProvider>
-          <Header />
-          <Nav />
-          <main className="p-4">{children}</main>
-          <QuoteFooter />
-          <Footer />
-        </AuthProvider>
+        <Header />
+        <Nav />
+        <main className="p-4">{children}</main>
+        <QuoteFooter />
+        <Footer />
       </body>
     </html>
   );

@@ -1,30 +1,45 @@
-"use client";
+'use client'
 
-import { useAuth } from "../src/context/AuthContext";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { ReactNode, useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { supabase } from '@/lib/supabase'
 
-export default function ProtectedRoute({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const { isLoggedIn } = useAuth();
-  const router = useRouter();
+interface ProtectedRouteProps {
+  children: ReactNode
+}
+
+export default function ProtectedRoute({ children }: ProtectedRouteProps) {
+  const router = useRouter()
+  const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState<any>(null)
 
   useEffect(() => {
-    if (!isLoggedIn) router.push("/log");
-  }, [isLoggedIn, router]);
+    const checkUser = async () => {
+      const { data: { session } } = await supabase.auth.getSession()
 
-  if (!isLoggedIn) {
-    return (
-      <div className="flex justify-center items-center min-h-screen text-center text-[#f5f5f5]">
-        <p className="text-lg font-semibold">
-          Redirection vers la page de connexion...
-        </p>
-      </div>
-    );
-  }
+      if (!session?.user) {
+        router.push('/login') // redirige si non connecté àla page de connection
+      } else {
+        setUser(session.user)
+      }
+      setLoading(false)
+    }
 
-  return <>{children}</>;
+    checkUser()
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session?.user) {
+        router.push('/login')
+      } else {
+        setUser(session.user)
+      }
+    })
+
+    return () => listener.subscription.unsubscribe()
+  }, [router])
+
+  if (loading) return <p className="text-center mt-8 text-white">Chargement...</p>
+  if (!user) return null
+
+  return <>{children}</>
 }

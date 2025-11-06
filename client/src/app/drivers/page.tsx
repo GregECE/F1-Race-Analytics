@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ProtectedRoute from "../../../components/ProtectedRoute";
 
 export default function DriversPage() {
   const [year, setYear] = useState("2025");
@@ -29,7 +28,6 @@ export default function DriversPage() {
   }, [year]);
 
   return (
-    <ProtectedRoute>
       <div className="min-h-screen bg-[#0f0f0f] text-gray-100 px-6 py-12">
         <h1 className="text-3xl md:text-4xl font-[Orbitron,sans-serif] text-[#e10600] text-center mb-8 uppercase tracking-wide">
           Liste des pilotes – Saison {year}
@@ -80,6 +78,5 @@ export default function DriversPage() {
           ))}
         </ul>
       </div>
-    </ProtectedRoute>
   );
 }

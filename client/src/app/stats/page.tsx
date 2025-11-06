@@ -1,8 +1,8 @@
 "use client";
 
+import ProtectedRoute from '../../../components/ProtectedRoute'
 import { useEffect, useState } from "react";
 import { getDriverStandings, getConstructorStandings } from "@/lib/api";
-import ProtectedRoute from "../../../components/ProtectedRoute";
 
 type Mode = "drivers" | "constructors";
 
@@ -66,6 +66,7 @@ export default function StatistiquePage() {
 
   return (
     <ProtectedRoute>
+
       <div className="min-h-screen bg-neutral-950 text-gray-100 p-6 font-[Orbitron]">
         <h1 className="text-3xl font-bold text-center text-red-600 uppercase mb-8">
           Bilan des victoires
@@ -75,21 +76,19 @@ export default function StatistiquePage() {
         <div className="flex flex-col items-center gap-6 mb-8">
           <div className="flex justify-center gap-4">
             <button
-              className={`px-4 py-2 rounded-lg font-semibold border transition-all duration-200 ${
-                mode === "drivers"
-                  ? "bg-red-600 border-red-700 text-white shadow-lg"
-                  : "bg-neutral-800 border-neutral-600 hover:bg-neutral-700"
-              }`}
+              className={`px-4 py-2 rounded-lg font-semibold border transition-all duration-200 ${mode === "drivers"
+                ? "bg-red-600 border-red-700 text-white shadow-lg"
+                : "bg-neutral-800 border-neutral-600 hover:bg-neutral-700"
+                }`}
               onClick={() => setMode("drivers")}
             >
               Pilotes
             </button>
             <button
-              className={`px-4 py-2 rounded-lg font-semibold border transition-all duration-200 ${
-                mode === "constructors"
-                  ? "bg-red-600 border-red-700 text-white shadow-lg"
-                  : "bg-neutral-800 border-neutral-600 hover:bg-neutral-700"
-              }`}
+              className={`px-4 py-2 rounded-lg font-semibold border transition-all duration-200 ${mode === "constructors"
+                ? "bg-red-600 border-red-700 text-white shadow-lg"
+                : "bg-neutral-800 border-neutral-600 hover:bg-neutral-700"
+                }`}
               onClick={() => setMode("constructors")}
             >
               Écuries

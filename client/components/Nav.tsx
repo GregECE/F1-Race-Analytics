@@ -1,24 +1,48 @@
-"use client";
-import Link from "next/link";
-import { useAuth } from "../src/context/AuthContext";
+'use client'
+import Link from 'next/link'
+import { useState, useEffect } from 'react'
+import { supabase } from '@/lib/supabase'
 
 export default function Nav() {
-  const { isLoggedIn, logout } = useAuth();
-
   const baseLink =
-    "no-underline text-[#f5f5f5] font-semibold transition-all duration-300 hover:text-[#e10600]";
+    "no-underline text-[#f5f5f5] font-semibold transition-all duration-300 hover:text-[#e10600]"
+
+  const [user, setUser] = useState<any>(null)
+
+  useEffect(() => {
+    const session = supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null)
+    })
+
+    // Écoute les changements de session (connexion et déconnexion)
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null)
+    })
+
+    return () => {
+      listener.subscription.unsubscribe()
+    }
+  }, [])
 
   return (
     <nav
       className="flex justify-center gap-8 bg-gradient-to-r from-[#111] to-[#2c2c2c]
                  py-4 px-8 border-b-2 border-[#e10600]"
     >
-      <Link href="/" className={baseLink}>
-        Home
-      </Link>
-
-      {isLoggedIn ? (
+      {!user ? (
         <>
+          <Link href="/" className={baseLink}>
+            Home
+          </Link>
+          <Link href="/drivers" className={baseLink}>
+            Les pilotes
+          </Link>
+        </>
+      ) : (
+        <>
+          <Link href="/" className={baseLink}>
+            Home
+          </Link>
           <Link href="/drivers" className={baseLink}>
             Les pilotes
           </Link>
@@ -31,16 +55,11 @@ export default function Nav() {
           <Link href="/teams" className={baseLink}>
             Teams
           </Link>
-
-          <button onClick={logout} className={baseLink}>
-            Logout
-          </button>
+          <Link href="/chat" className={baseLink}>
+            Chat
+          </Link>
         </>
-      ) : (
-        <Link href="/log" className={baseLink}>
-          Login
-        </Link>
       )}
     </nav>
-  );
+  )
 }

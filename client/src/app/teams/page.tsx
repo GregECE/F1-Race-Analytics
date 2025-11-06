@@ -1,7 +1,7 @@
 "use client";
 
+import ProtectedRoute from '../../../components/ProtectedRoute'
 import { useEffect, useState } from "react";
-import ProtectedRoute from "../../../components/ProtectedRoute";
 
 export default function TeamsPage() {
   const [year, setYear] = useState<string>("2025");
@@ -47,6 +47,7 @@ export default function TeamsPage() {
 
   return (
     <ProtectedRoute>
+
       <div className="min-h-screen bg-neutral-950 text-gray-100 p-6 font-[Orbitron]">
         <h1 className="text-3xl font-bold text-center text-red-600 uppercase mb-8">
           Liste des équipes - Saison {year}
