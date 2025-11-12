@@ -27,8 +27,6 @@ export default function ResultsPage() {
   }, [year]);
 
   return (
-    <ProtectedRoute>
-
       <div className="min-h-screen bg-[#0f0f0f] text-gray-100 px-6 py-12">
         <h1 className="text-3xl md:text-4xl font-[Orbitron,sans-serif] text-[#e10600] text-center mb-8 uppercase tracking-wide">
           Résultats de la saison {year}
@@ -89,6 +87,5 @@ export default function ResultsPage() {
           </div>
         )}
       </div>
-    </ProtectedRoute>
   );
 }

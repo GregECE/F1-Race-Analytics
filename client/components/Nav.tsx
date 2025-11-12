@@ -37,6 +37,9 @@ export default function Nav() {
           <Link href="/drivers" className={baseLink}>
             Les pilotes
           </Link>
+          <Link href="/results" className={baseLink}>
+            Résultats des courses
+          </Link>
         </>
       ) : (
         <>
