@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useMemo, type FormEvent } from 'react'
 import { supabase } from '@/lib/supabase'
 import ProtectedRoute from '../../../components/ProtectedRoute'
 
@@ -10,6 +10,7 @@ type Message = {
   username: string
   content: string
   created_at: string
+  parent_id?: number | null
 }
 
 type Reaction = {
@@ -41,6 +42,8 @@ export default function ChatPage() {
   const [selectedMessage, setSelectedMessage] = useState<number | null>(null)
   const [editMessageId, setEditMessageId] = useState<number | null>(null)
   const [editContent, setEditContent] = useState('')
+  const [replyTo, setReplyTo] = useState<Message | null>(null)
+  const [openThreads, setOpenThreads] = useState<Record<number, boolean>>({})
   const messagesContainerRef = useRef<HTMLDivElement>(null)
 
   // Récupération de l'utilisateur connecté
@@ -56,7 +59,7 @@ export default function ChatPage() {
   const fetchMessages = async () => {
     const { data: msgs, error } = await supabase
       .from('messages')
-      .select('id, user_id, content, created_at')
+      .select('id, user_id, content, created_at, parent_id')
       .order('created_at', { ascending: true })
       .limit(100)
 
@@ -101,7 +104,7 @@ export default function ChatPage() {
     setReactions(grouped)
   }
 
-  // fonction d'initialisation du chat en temps réel
+  // initialisation realtime
   useEffect(() => {
     fetchMessages()
     fetchReactions()
@@ -130,7 +133,7 @@ export default function ChatPage() {
     }
   }, [])
 
-  // fonction pour le scroll automatique du chat vers le bas lorsqu’un nouveau message arrive
+  // scroll to bottom
   useEffect(() => {
     if (messagesContainerRef.current) {
       const container = messagesContainerRef.current
@@ -138,24 +141,27 @@ export default function ChatPage() {
     }
   }, [messages])
 
-  // Envoi d’un message
-  const sendMessage = async (e: React.FormEvent) => {
+  // Envoi d’un message (avec parent_id si en réponse)
+  const sendMessage = async (e: FormEvent) => {
     e.preventDefault()
     if (!newMessage.trim() || !user) return
-    await supabase.from('messages').insert({
+    const payload: any = {
       user_id: user.id,
       content: newMessage.trim(),
-    })
+    }
+    if (replyTo?.id) payload.parent_id = replyTo.id
+    await supabase.from('messages').insert(payload)
     setNewMessage('')
+    setReplyTo(null)
   }
 
-  // Fonction utilisée lors de la suppression d’un message
+  // Suppression
   const deleteMessage = async (id: number) => {
     await supabase.from('messages').delete().eq('id', id)
     setSelectedMessage(null)
   }
 
-  // Fonction utilisée lors de la modification d’un message
+  // Modification
   const updateMessage = async (id: number) => {
     if (!editContent.trim()) return
     await supabase.from('messages').update({ content: editContent }).eq('id', id)
@@ -163,7 +169,7 @@ export default function ChatPage() {
     setEditContent('')
   }
 
-  // Fonction utilisée pour ajouter ou retirer un emoji sur un message
+  // Reactions toggle
   const addReaction = async (messageId: number, emoji: string) => {
     if (!user) return
 
@@ -194,6 +200,111 @@ export default function ChatPage() {
     fetchReactions()
   }
 
+  // build parent -> children map (optimized)
+  const childrenMap = useMemo(() => {
+    const map: Record<number, Message[]> = {}
+    for (const m of messages) {
+      if (m.parent_id != null) {
+        if (!map[m.parent_id]) map[m.parent_id] = []
+        map[m.parent_id].push(m)
+      }
+    }
+    Object.values(map).forEach(list =>
+      list.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+    )
+    return map
+  }, [messages])
+
+  // recursive renderer
+  const renderMessage = (msg: Message, depth = 0) => {
+    const children = childrenMap[msg.id] || []
+    const isOpen = !!openThreads[msg.id]
+    const msgReactions = reactions.filter((r) => r.message_id === msg.id)
+
+    return (
+      <div key={msg.id} className="w-full">
+        <div
+          className={`p-3 rounded-xl relative transition-all duration-200 ${
+            msg.user_id === user?.id
+              ? 'bg-[#e10600]/20 border border-[#e10600]/60 text-right shadow-[0_0_10px_rgba(225,6,0,0.3)]'
+              : 'bg-[#1a1a1a] border border-[#333] text-left hover:border-[#e10600]/40'
+          }`}
+          style={{ marginLeft: depth * 18 }}
+          onClick={() => setSelectedMessage(selectedMessage === msg.id ? null : msg.id)}
+        >
+          {msgReactions.length > 0 && (
+            <div className="absolute left-2 top-[-14px] flex gap-1 text-lg bg-[#0d0d0d]/80 px-2 py-0.5 rounded-full border border-[#222]">
+              {msgReactions.map((r) => (
+                <span key={r.emoji}>
+                  {r.emoji}
+                  <span className="text-xs ml-1 text-gray-400">{r.count}</span>
+                </span>
+              ))}
+            </div>
+          )}
+
+          {editMessageId === msg.id ? (
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={editContent}
+                onChange={(e) => setEditContent(e.target.value)}
+                className="flex-1 bg-[#222] text-white p-2 rounded-md focus:ring-2 focus:ring-[#e10600] outline-none"
+              />
+              <button onClick={(e) => { e.stopPropagation(); updateMessage(msg.id) }} className="text-green-400 hover:text-green-600">✔️</button>
+            </div>
+          ) : (
+            <>
+              <p className="text-sm font-semibold text-[#e10600]">{msg.username}</p>
+              <p className="mt-1 text-gray-200">{msg.content}</p>
+              <p className="text-xs text-gray-500 mt-1">{timeSince(msg.created_at)}</p>
+            </>
+          )}
+
+          {selectedMessage === msg.id && (
+            <div className="flex justify-end items-center gap-3 mt-2">
+              {msg.user_id === user?.id && (
+                <>
+                  <button onClick={(e) => { e.stopPropagation(); deleteMessage(msg.id) }} className="text-red-400 hover:text-red-600 text-sm">Supprimer</button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setEditMessageId(msg.id)
+                      setEditContent(msg.content)
+                      setSelectedMessage(null)
+                    }}
+                    className="text-blue-400 hover:text-blue-600 text-sm"
+                  >
+                    Modifier
+                  </button>
+                </>
+              )}
+              <button onClick={(e) => { e.stopPropagation(); setReplyTo(msg); setSelectedMessage(null) }} className="text-yellow-400 hover:text-yellow-600 text-sm">Répondre</button>
+              {EMOJIS.map((emoji) => (
+                <button key={emoji} onClick={(e) => { e.stopPropagation(); addReaction(msg.id, emoji) }} className="text-lg hover:scale-125 transition-transform">{emoji}</button>
+              ))}
+            </div>
+          )}
+
+          {/* toggle replies button */}
+          {children.length > 0 && (
+            <div className="mt-2">
+              <button
+                onClick={(e) => { e.stopPropagation(); setOpenThreads(prev => ({ ...prev, [msg.id]: !prev[msg.id] })) }}
+                className="text-sm text-gray-400 hover:text-white"
+              >
+                {isOpen ? `Masquer ${children.length} réponse${children.length > 1 ? 's' : ''}` : `Voir ${children.length} réponse${children.length > 1 ? 's' : ''}`}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* render children only when open */}
+        {isOpen && children.map((c) => renderMessage(c, depth + 1))}
+      </div>
+    )
+  }
+
   // Frontend de la page de chat
   return (
     <ProtectedRoute>
@@ -218,93 +329,21 @@ export default function ChatPage() {
               <p className="text-gray-400 text-center">Aucun message pour l'instant.</p>
             )}
 
-            {messages.map((msg) => {
-              const msgReactions = reactions.filter((r) => r.message_id === msg.id)
-              return (
-                <div
-                  key={msg.id}
-                  className={`p-3 rounded-xl relative transition-all duration-200 ${
-                    msg.user_id === user?.id
-                      ? 'bg-[#e10600]/20 border border-[#e10600]/60 text-right shadow-[0_0_10px_rgba(225,6,0,0.3)]'
-                      : 'bg-[#1a1a1a] border border-[#333] text-left hover:border-[#e10600]/40'
-                  }`}
-                  onClick={() =>
-                    setSelectedMessage(selectedMessage === msg.id ? null : msg.id)
-                  }
-                >
-                  {msgReactions.length > 0 && (
-                    <div className="absolute left-2 top-[-14px] flex gap-1 text-lg bg-[#0d0d0d]/80 px-2 py-0.5 rounded-full border border-[#222]">
-                      {msgReactions.map((r) => (
-                        <span key={r.emoji}>
-                          {r.emoji}
-                          <span className="text-xs ml-1 text-gray-400">{r.count}</span>
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {editMessageId === msg.id ? (
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="text"
-                        value={editContent}
-                        onChange={(e) => setEditContent(e.target.value)}
-                        className="flex-1 bg-[#222] text-white p-2 rounded-md focus:ring-2 focus:ring-[#e10600] outline-none"
-                      />
-                      <button
-                        onClick={() => updateMessage(msg.id)}
-                        className="text-green-400 hover:text-green-600"
-                      >
-                        ✔️
-                      </button>
-                    </div>
-                  ) : (
-                    <>
-                      <p className="text-sm font-semibold text-[#e10600]">{msg.username}</p>
-                      <p className="mt-1 text-gray-200">{msg.content}</p>
-                      <p className="text-xs text-gray-500 mt-1">{timeSince(msg.created_at)}</p>
-                    </>
-                  )}
-
-                  {selectedMessage === msg.id && (
-                    <div className="flex justify-end items-center gap-3 mt-2">
-                      {msg.user_id === user?.id && (
-                        <>
-                          <button
-                            onClick={() => deleteMessage(msg.id)}
-                            className="text-red-400 hover:text-red-600 text-sm"
-                          >
-                            Supprimer
-                          </button>
-                          <button
-                            onClick={() => {
-                              setEditMessageId(msg.id)
-                              setEditContent(msg.content)
-                              setSelectedMessage(null)
-                            }}
-                            className="text-blue-400 hover:text-blue-600 text-sm"
-                          >
-                            Modifier
-                          </button>
-                        </>
-                      )}
-                      {EMOJIS.map((emoji) => (
-                        <button
-                          key={emoji}
-                          onClick={() => addReaction(msg.id, emoji)}
-                          className="text-lg hover:scale-125 transition-transform"
-                        >
-                          {emoji}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
+            {messages
+              .filter((m) => !m.parent_id)
+              .map((m) => renderMessage(m, 0))}
           </div>
 
           {/* Zone d'envoi des messages */}
+          {replyTo && (
+            <div className="px-4 py-2 bg-[#0f0f0f] border-t border-b border-[#222] w-full flex justify-between items-center">
+              <div className="text-sm text-gray-300">
+                Répondre à <span className="text-[#e10600]">{replyTo.username}</span> : <span className="text-gray-200">{replyTo.content?.slice(0, 120)}</span>
+              </div>
+              <button onClick={() => setReplyTo(null)} className="text-sm text-gray-400 hover:text-white">Annuler</button>
+            </div>
+          )}
+
           <form
             onSubmit={sendMessage}
             className="flex border-t border-[#333] bg-[#111] rounded-b-2xl"
