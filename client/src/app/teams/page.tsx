@@ -47,33 +47,35 @@ export default function TeamsPage() {
 
   return (
     <ProtectedRoute>
-
-      <div className="min-h-screen bg-neutral-950 text-gray-100 p-6 font-[Orbitron]">
-        <h1 className="text-3xl font-bold text-center text-red-600 uppercase mb-8">
-          Liste des équipes - Saison {year}
+      <div className="min-h-screen bg-[#0f0f0f] text-gray-100 px-6 py-12">
+        <h1 className="text-3xl md:text-4xl font-[Orbitron,sans-serif] text-[#e10600] text-center mb-8 uppercase tracking-wide">
+          Liste des équipes – Saison {year}
         </h1>
 
-        {/* Sélecteur d’année */}
-        <div className="text-center mb-6">
-          <label className="font-semibold">
+        {/* Sélecteur d'année */}
+        <div className="flex justify-center mb-10">
+          <label className="text-gray-200">
             Choisir une année :
             <select
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className="ml-2 bg-neutral-800 text-gray-100 border border-neutral-600 rounded-md px-2 py-1"
+              className="ml-2 bg-[#1a1a1a] border border-gray-700 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e10600]"
             >
               {Array.from({ length: 76 }, (_, i) => 2025 - i).map((y) => (
-                <option key={y}>{y}</option>
+                <option key={y} value={y}>
+                  {y}
+                </option>
               ))}
             </select>
           </label>
         </div>
 
+        {/* État de chargement / erreur */}
         {loading && <p className="text-center text-gray-400">Chargement des équipes...</p>}
-        {error && <p className="text-center text-red-600 font-semibold">{error}</p>}
+        {error && <p className="text-center text-red-500">{error}</p>}
 
         {/* Liste des équipes */}
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-6 max-w-5xl mx-auto mt-8">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mt-6">
           {constructors.map((c: any) => {
             const standing = standingMap.get(c.constructorId);
             const points = Number(standing?.points ?? 0);
@@ -83,17 +85,19 @@ export default function TeamsPage() {
             return (
               <li
                 key={c.constructorId}
-                className="bg-neutral-900 rounded-xl p-4 shadow-lg border border-neutral-700 hover:-translate-y-1 hover:shadow-red-600/20 transition-all duration-300"
+                className="bg-[#1a1a1a] p-4 rounded-lg shadow-md hover:shadow-[#e10600]/30 hover:-translate-y-1 transition-all duration-300"
               >
-                <h3 className="text-lg font-semibold mb-2 text-white">{c.name}</h3>
-                <p className="text-sm text-gray-400 mb-2">Nationalité : {c.nationality}</p>
-                <div className="w-full bg-neutral-700 h-2 rounded-md mb-3">
+                <h3 className="text-xl font-semibold mb-2 text-[#e10600]">
+                  {c.name}
+                </h3>
+                <p className="text-gray-300">Nationalité : {c.nationality}</p>
+                <div className="w-full bg-neutral-700 h-2 rounded-md mb-3 mt-3">
                   <div
-                    className="bg-red-600 h-full rounded-md transition-all duration-300"
+                    className="bg-[#e10600] h-full rounded-md transition-all duration-300"
                     style={{ width: `${percent}%` }}
                   ></div>
                 </div>
-                <p className="text-sm text-gray-300">
+                <p className="text-gray-400 text-sm">
                   Position : {position} • Points : {points}
                 </p>
               </li>
