@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase'
 export default function Header() {
   const [user, setUser] = useState<any>(null)
   const [username, setUsername] = useState('')
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
   // Fonction pour récupérer le pseudo depuis la table profiles
   const fetchUsername = async (userId: string) => {
@@ -45,6 +46,7 @@ export default function Header() {
     await supabase.auth.signOut()
     setUser(null)
     setUsername('')
+    setIsDropdownOpen(false)
   }
 
   return (
@@ -63,26 +65,31 @@ export default function Header() {
             Se connecter
           </Link>
         ) : (
-          <div className="relative group inline-block">
-            <button className="bg-gray-800 px-4 py-2 rounded font-semibold hover:bg-gray-700 transition">
+          <div className="relative inline-block">
+            <button 
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className="bg-gray-800 px-4 py-2 rounded font-semibold hover:bg-gray-700 transition"
+            >
               {username}
             </button>
 
-            <div className="absolute right-0 mt-2 w-48 bg-gray-900 border border-gray-700 rounded shadow-lg
-                            opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all">
-              <Link
-                href="/profile"
-                className="block px-4 py-2 text-sm hover:bg-gray-800"
-              >
-                Profil
-              </Link>
-              <button
-                onClick={handleLogout}
-                className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-800"
-              >
-                Déconnexion
-              </button>
-            </div>
+            {isDropdownOpen && (
+              <div className="absolute right-0 mt-2 w-48 bg-gray-900 border border-gray-700 rounded shadow-lg">
+                <Link
+                  href="/profile"
+                  className="block px-4 py-2 text-sm hover:bg-gray-800"
+                  onClick={() => setIsDropdownOpen(false)}
+                >
+                  Profil
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-800"
+                >
+                  Déconnexion
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
