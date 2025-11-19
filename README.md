@@ -1,52 +1,81 @@
-# Project - F1 Race Analytics (React & Next.js)
-
-**Team Members**  
-- Maxime Sourdin : maxime.sourdin@edu.ece.fr  
-- Grégoire Marchal : gregoire.marchal@edu.ece.fr  
-
----
+# Project - F1 Race Analytics (React)
 
 ## Short Description
 
-The goal of this project is to **build a complete Formula 1 web platform** using **React**, **Next.js**, and a **database with authentication**.  
+### The goal of this project is to **build a complete Formula 1 web platform** using **React** and a **database with authentication**.
 
-The web application allows users to:
-- Visualize **Formula 1 statistics** for drivers and constructors  
-- Filter results by **year range** and compare multiple seasons  
-- Switch between **drivers** and **constructors** modes  
-- **Create an account**, **log in**, and **write and publish F1-related articles**
-- View interactive **ranking tables** and **charts** of wins  
+<p align="center">
+  <img src="img/homePage.png" alt="homePage" width="1000">
+</p>
 
-The site is **deployed on Vercel** : [here](https://webtech-204.vercel.app/).
+### The web application allows users to:
+- Visualize **Formula 1 statistics** for drivers and constructors.  
+- Filter results by **year range** and compare multiple seasons.
+
+<p align="center">
+  <img src="img/results.png" alt="results" width="1000">
+</p>
+  
+- Switch between **drivers** and **constructors** modes. 
+<p align="center">
+  <img src="img/drivers.png" alt="drivers" width="1000"/>
+  <img src="img/teams.png" alt="teams" width="1000"/>
+</p>
+
+- **Create** an account, **log in** and **reset** your password.
+<p align="center">
+  <img src="img/profile.png" alt="profile" width="1000">
+</p>
+
+- View interactive **ranking tables** and **charts** of wins. 
+<p align="center">
+  <img src="img/stats.png" alt="stats" width="1000">
+</p>
+
+- **Chat** with other fan of F1 !
+<p align="center">
+  <img src="img/chat.png" alt="chat" width="1000">
+</p>
+
+
 
 ---
 
-## Prerequisites
+## Prerequisites if you want to run it localy
 
-- **Node.js**
-- **npm** or another Node.js package manager
-- **Next.js**
+### You must have Node.js and npm. If you don't have them follow the following steps.
 
-Optional but recommended:
-
-- **Nodemon** for automatic server restarts during development
-
-
+#### Install **Node.js**:
+- Update packages
+```bash
+sudo apt update
+```
+- Install Node.js
+```bash
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+- Verify installation
+```bash
+node -v
+npm -v
+```
+#### Install project dependencies:
+```bash
+cd ./client/
+npm install
+```
 
 ## Usage instructions
 
 ### Start the server
 
-During development, you can use **nodemon** to automatically restart the server when files change:
+```bash
+cd ./client/
+```
 
 ```bash
 npm run dev
-```
-
-Or start the server normally with:
-
-```bash
-npm start
 ```
 
 The server will run at: [http://localhost:3000](http://localhost:3000)
@@ -54,3 +83,9 @@ The server will run at: [http://localhost:3000](http://localhost:3000)
 ## Deployment
 
 The project is deployed on **Vercel** : [https://webtech-204.vercel.app/](https://webtech-204.vercel.app/)
+
+---
+
+**Team Members**  
+- Maxime Sourdin : maxime.sourdin@edu.ece.fr  
+- Grégoire Marchal : gregoire.marchal@edu.ece.fr  
