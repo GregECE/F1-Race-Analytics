@@ -49,8 +49,8 @@ export default function HomePage() {
 
       <div className="mt-12">
         <img
-          src="/circuit.jpg"
-          alt="Circuit F1"
+          src="/f1.jpg"
+          alt="F1"
           className="max-w-[700px] rounded-xl shadow-[0_0_25px_rgba(225,6,0,0.5)] mx-auto"
         />
       </div>
