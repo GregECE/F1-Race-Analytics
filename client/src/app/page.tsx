@@ -51,7 +51,7 @@ export default function HomePage() {
         <img
           src="/f1.jpg"
           alt="F1"
-          className="max-w-[700px] rounded-xl shadow-[0_0_25px_rgba(225,6,0,0.5)] mx-auto"
+          className="w-full max-w-[700px] h-auto rounded-xl shadow-[0_0_25px_rgba(225,6,0,0.5)] mx-auto"
         />
       </div>
     </div>
