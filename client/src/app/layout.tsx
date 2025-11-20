@@ -17,7 +17,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className="font-body bg-[#0d0d0d] text-[#f5f5f5] leading-relaxed">
         <Header />
         <Nav />
         <main className="p-4">{children}</main>
