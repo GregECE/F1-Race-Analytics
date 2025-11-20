@@ -24,6 +24,11 @@
 
 - **Create** an account, **log in** and **reset** your password.
 <p align="center">
+  <img src="img/login.png" alt="login" width="1000">
+</p>
+
+- **View** all your account informations, **save** them, **change** your password and **delete** your account. 
+<p align="center">
   <img src="img/profile.png" alt="profile" width="1000">
 </p>
 
