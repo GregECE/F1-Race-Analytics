@@ -3,20 +3,20 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { useRouter } from 'next/navigation'
 
 export default function SignupPage() {
+    const router = useRouter()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [username, setUsername] = useState('')
     const [showPassword, setShowPassword] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const [success, setSuccess] = useState(false)
     const [loading, setLoading] = useState(false)
 
     const handleSignup = async (e: React.FormEvent) => {
         e.preventDefault()
         setError(null)
-        setSuccess(false)
 
         if (!email || !password || !username) {
             setError('Tous les champs sont obligatoires.')
@@ -70,7 +70,7 @@ export default function SignupPage() {
         }
 
         setLoading(false)
-        setSuccess(true)
+        router.push('/')
     }
 
     return (
@@ -155,9 +155,6 @@ export default function SignupPage() {
                 </p>
 
                 {error && <p className="text-red-400 text-sm mt-4 text-center">{error}</p>}
-                {success && <p className="text-green-400 text-sm mt-4 text-center">
-                    Compte créé avec succès  <br />Vous pouvez maintenant vous connecter.
-                </p>}
             </div>
         </div>
     )
