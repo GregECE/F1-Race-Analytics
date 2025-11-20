@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  nextjs-app:
+    build:
+      context: ../client
+      dockerfile: Dockerfile
+    container_name: webtech_client
+    ports:
+      - '3000:3000'
+    volumes:
+      - ../client:/app
+      - /app/node_modules
+    # Utilise le fichier .env.local.docker pour les clés
+    env_file:
+      - ./.env.local.docker
