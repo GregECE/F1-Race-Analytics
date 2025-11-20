@@ -21,6 +21,11 @@ export default function SignupPage() {
             return
         }
 
+        if (username.length < 3 || username.length > 20) {
+            setError('Le pseudo doit comporter entre 3 et 20 caractères.')
+            return
+        }
+
         setLoading(true)
 
         const { data: existingUser, error: checkError } = await supabase
@@ -122,15 +127,15 @@ export default function SignupPage() {
                             {showPassword ? (
                                 // EyeSlash
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 3l18 18"/>
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M10.477 10.477a3 3 0 104.243 4.243"/>
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-0.85 3.02-3.39 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 3l18 18" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M10.477 10.477a3 3 0 104.243 4.243" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-0.85 3.02-3.39 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                 </svg>
                             ) : (
                                 // Eye
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-0.85 3.02-3.39 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-0.85 3.02-3.39 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                 </svg>
                             )}
                         </button>
