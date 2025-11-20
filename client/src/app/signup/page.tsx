@@ -3,10 +3,8 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { useRouter } from 'next/navigation'
 
 export default function SignupPage() {
-    const router = useRouter()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [username, setUsername] = useState('')
@@ -70,7 +68,7 @@ export default function SignupPage() {
         }
 
         setLoading(false)
-        router.push('/')
+        window.location.href = '/'
     }
 
     return (
