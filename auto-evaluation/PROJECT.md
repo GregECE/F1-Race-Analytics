@@ -56,7 +56,7 @@ We focused on delivering a clean and modern interface using **Next.js**, **Tailw
 - [x] Sign-up implemented
 - [x] Sign-in implemented
 - [x] Sign-out implemented
-- [x]The UI updates based on user state
+- [x] The UI updates based on user state
 
 **Notes**: 
 
