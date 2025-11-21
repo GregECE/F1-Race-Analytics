@@ -120,7 +120,7 @@ jolpi.ca F1 API: https://api.jolpi.ca/ergast
 We are getting data from 1950 to 2025 about the drivers (names, code, wikipedia page, nationality, birth date), the constructors, the results of the differents races. 
 - Drivers (name, code, nationality, birth date, Wikipedia link)
 - Constructors
-- Race results (positions, laps, time, grid)
+- Race results (winner, race name, date of the race, constructor's names)
 - Historical F1 seasons from 1950 → 2025
 
 **Notes**: The API is called server-side for performance and to reduce client load.
