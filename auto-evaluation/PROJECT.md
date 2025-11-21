@@ -1,4 +1,4 @@
-# Project Name: [Insert Name Here]
+# Project Name: F1 RACE ANALYTICS
 
 - **Team Members:**
   - Maxime Sourdin
@@ -149,7 +149,10 @@
 
 Maxime Sourdin: For me, the most polished and technically challenging feature I built is the user account management system, particularly the account deletion functionality, which is securely handled through a custom Supabase Edge Function.
 
-Grégoire Marchal: le chat, le projet en local(docker)
+Grégoire Marchal: 
+
+For me, the most technically challenging and polished features I built were the chat system and the full local deployment of the project using Docker.
+Working with Docker was particularly difficult at first, and I struggled quite a bit to get everything running correctly. But once I finally managed to make it work, I was really happy and proud of the result.
 
 ### What Would You Improve?
 
@@ -157,7 +160,9 @@ Grégoire Marchal: le chat, le projet en local(docker)
 
 Maxime Sourdin: If we had more time I would add a page to bet on drivers each race week-end.
 
-Grégoire Marchal: faire le site en 3d
+Grégoire Marchal: 
+
+If I had more time, I would turn the website into a 3D immersive experience.
 
 ### Course Feedback (Bonus)
 
@@ -165,4 +170,10 @@ Grégoire Marchal: faire le site en 3d
 
 Maxime Sourdin: [Your answer here]
 
-Grégoire Marchal: [Your answer here]
+Grégoire Marchal: 
+
+I found the course very educational and motivating.  
+The Monday online sessions were especially helpful because they allowed us to review our projects in real time, which is much more effective than a simple lecture.  
+These sessions kept us focused, which is often difficult in remote course, and helped us identify improvements both in our project and in our general development skills.
+As for improvements, I do not have any particular ideas. However, the planned QCM platform could be very useful. It would allow us to train for the exams, but also to deepen our understanding of the topics covered in the course.
+
