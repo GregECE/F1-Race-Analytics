@@ -92,6 +92,9 @@ export default function ProfilePage() {
 
       if (error) throw error
       setMsg('Profil enregistré.')
+
+      window.location.reload()
+
     } catch (err: any) {
       setError(err.message || 'Erreur lors de la sauvegarde.')
     } finally {
@@ -121,48 +124,48 @@ export default function ProfilePage() {
   }
 
   const handleDelete = async () => {
-  if (!confirm('Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible.')) return
+    if (!confirm('Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible.')) return
 
-  setDeleting(true)
-  setError(null)
-  setMsg(null)
-  try {
-    const userId = profile?.id
-    if (!userId) throw new Error('Utilisateur introuvable')
+    setDeleting(true)
+    setError(null)
+    setMsg(null)
+    try {
+      const userId = profile?.id
+      if (!userId) throw new Error('Utilisateur introuvable')
 
-    // Récupérer le token pour l'authentification
-    const { data: sessionData } = await supabase.auth.getSession()
-    const token = sessionData.session?.access_token
-    if (!token) throw new Error('Token manquant. Veuillez vous reconnecter.')
+      // Récupérer le token pour l'authentification
+      const { data: sessionData } = await supabase.auth.getSession()
+      const token = sessionData.session?.access_token
+      if (!token) throw new Error('Token manquant. Veuillez vous reconnecter.')
 
-    // Appel de la fonction Edge Supabase
-    const response = await fetch('https://hjifaxsoqjcyhzfnqobd.supabase.co/functions/v1/delete-user', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify({ user_id: userId })
-    })
+      // Appel de la fonction Edge Supabase
+      const response = await fetch('https://hjifaxsoqjcyhzfnqobd.supabase.co/functions/v1/delete-user', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ user_id: userId })
+      })
 
-    const result = await response.json()
-    console.log('Delete response:', result, 'Status:', response.status)
-    console.log('Token sent:', token)
-    if (!response.ok || result.error) {
-      throw new Error(result.error || 'Erreur lors de la suppression du compte')
+      const result = await response.json()
+      console.log('Delete response:', result, 'Status:', response.status)
+      console.log('Token sent:', token)
+      if (!response.ok || result.error) {
+        throw new Error(result.error || 'Erreur lors de la suppression du compte')
+      }
+
+      // Déconnexion et redirection après suppression
+      await supabase.auth.signOut()
+      setMsg('Compte supprimé avec succès.')
+      window.location.href = '/login'
+    } catch (err: any) {
+      console.error(err)
+      setError(err.message || "Erreur lors de la suppression du compte.")
+    } finally {
+      setDeleting(false)
     }
-
-    // Déconnexion et redirection après suppression
-    await supabase.auth.signOut()
-    setMsg('Compte supprimé avec succès.')
-    window.location.href = '/login'
-  } catch (err: any) {
-    console.error(err)
-    setError(err.message || "Erreur lors de la suppression du compte.")
-  } finally {
-    setDeleting(false)
   }
-}
 
 
   if (loading) return <div className="p-6">Chargement du profil…</div>
@@ -180,19 +183,19 @@ export default function ProfilePage() {
         <input type="date" value={profile.birth_date || ''} onChange={(e) => handleChange('birth_date', e.target.value)} className="w-full p-2 border rounded" />
         <input value={profile.address ?? ''} onChange={(e) => handleChange('address', e.target.value)} placeholder="Adresse" className="w-full p-2 border rounded" />
 
-       <div className="flex gap-2 justify-between">
-  <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-blue-600 text-white rounded">
-    {saving ? 'Enregistrement…' : 'Enregistrer'}
-  </button>
+        <div className="flex gap-2 justify-between">
+          <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-blue-600 text-white rounded">
+            {saving ? 'Enregistrement…' : 'Enregistrer'}
+          </button>
 
-  <button onClick={handleSendReset} disabled={sendingReset} className="px-4 py-2 border rounded">
-    {sendingReset ? 'Envoi…' : 'Réinitialiser mot de passe'}
-  </button>
+          <button onClick={handleSendReset} disabled={sendingReset} className="px-4 py-2 border rounded">
+            {sendingReset ? 'Envoi…' : 'Réinitialiser mot de passe'}
+          </button>
 
-  <button onClick={handleDelete} disabled={deleting} className="px-4 py-2 bg-red-600 text-white rounded">
-    {deleting ? 'Suppression…' : 'Supprimer le compte'}
-  </button>
-</div>
+          <button onClick={handleDelete} disabled={deleting} className="px-4 py-2 bg-red-600 text-white rounded">
+            {deleting ? 'Suppression…' : 'Supprimer le compte'}
+          </button>
+        </div>
 
 
         {error && <div className="text-red-600 mt-2">{error}</div>}

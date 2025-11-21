@@ -12,8 +12,8 @@ export default function StatistiquePage() {
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [startYear, setStartYear] = useState(2021);
-  const [endYear, setEndYear] = useState(2024);
+  const [startYear, setStartYear] = useState(1950);
+  const [endYear, setEndYear] = useState(2025);
 
   useEffect(() => {
     async function fetchData() {
@@ -22,7 +22,7 @@ export default function StatistiquePage() {
         setError(null);
         const years = Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i);
         const results: Record<string, any> = {};
-        const batchSize = 5;
+        const batchSize = 10;
 
         for (let i = 0; i < years.length; i += batchSize) {
           const batch = years.slice(i, i + batchSize);
