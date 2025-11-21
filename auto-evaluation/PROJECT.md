@@ -13,6 +13,9 @@
 
 *Provide a few screenshots or a short animated GIF demonstrating some of the key features of your application.*
 
+Our application allows Formula 1 fans to explore race results, drivers, constructors, statistics, and a real-time chat system.
+We focused on delivering a clean and modern interface using **Next.js**, **TailwindCSS**, and **dynamic data visualizations**.
+
 <p align="center">
   <img src="../img/homePage.png" alt="homePage" width="1000">
 </p>
@@ -28,6 +31,10 @@
 
 <p align="center">
   <img src="../img/login.png" alt="login" width="1000">
+</p>
+
+<p align="center">
+  <img src="../img/profile.png" alt="login" width="1000">
 </p>
 
 <p align="center">
@@ -51,9 +58,13 @@
 - [x] Sign-out implemented
 - [x]The UI updates based on user state
 
-**Notes**: [Your notes here (optional)]
+**Notes**: 
 
-**Self-Evaluation:**: [Your self-evaluation here]
+Authentication is handled through Supabase Auth. The header and navigation dynamically adapt to the user’s session. Account deletion is protected behind an Edge Function to prevent client-side privilege misuse.
+
+**Self-Evaluation:**: 
+
+Fully functional. The user flow is smooth and all session states are properly reflected across the interface.
 
 ### CRUD Operations
 
@@ -63,35 +74,58 @@
 - [x] Update
 - [x] Delete
 
-**Notes**: [Your notes here (optional)]
+**Notes**: 
 
-**Self-Evaluation:**: [Your self-evaluation here]
+The main resource is the chat system, where users can create, read, update, and delete their messages.
+All operations are protected by Row Level Security to ensure users can only modify their own content.
+
+**Self-Evaluation:**: 
+
+The CRUD flow is solid and respects Supabase security requirements.
 
 ### Data Relationships
 
-- **Tables Involved:** [e.g., "Users" and "Posts"]
+- **Tables Involved:** 
+`profiles`, `messages`, `reactions`
 - [x] Relationship implemented
 
-**Notes**: [Your notes here (optional)]
-**Self-Evaluation:**: [Your self-evaluation here]
+**Notes**: 
+
+Each message belongs to a user (profiles.id). Reactions belong to both a message and a user. This allows clean joins and efficient server-side filtering. Messages are linked to user profiles through a foreign key. Deletion uses Row Level Security so a user can only delete their own content.
+
+**Self-Evaluation:**: 
+
+Clear relational model with properly enforced RLS.
 
 ### Search & Filtering
 
 - [ ] Search implemented
 - [x] Filter implemented, available options: [e.g., "by category", "by date"]
 
-**Notes**: [Your notes here (optional)]
+**Notes**: 
 
-**Self-Evaluation:**: [Your self-evaluation here]
+Filtering is implemented for race results and standings. Users can quickly view historical seasons from 1950 to 2025.
+
+**Self-Evaluation:**: 
+
+Filtering works well and improves usability, but search (e.g., driver name search) could be added with more time.
 
 ### External API Integration
 
-- **API Used:** [Name and URL of the API] jolpi.ca F1 API: https://api.jolpi.ca/ergast
-- **Data fetched:** [What data are you getting?] We are getting data from 1950 to 2025 about the drivers (names, code, wikipedia page, nationality, birth date), the constructors, the results of the differents races. 
+- **API Used:** 
 
-**Notes**: [Your notes here (optional)]
+jolpi.ca F1 API: https://api.jolpi.ca/ergast
+- **Data fetched:** 
 
-**Self-Evaluation:**: [Your self-evaluation here]
+We are getting data from 1950 to 2025 about the drivers (names, code, wikipedia page, nationality, birth date), the constructors, the results of the differents races. 
+- Drivers (name, code, nationality, birth date, Wikipedia link)
+- Constructors
+- Race results (positions, laps, time, grid)
+- Historical F1 seasons from 1950 → 2025
+
+**Notes**: The API is called server-side for performance and to reduce client load.
+
+**Self-Evaluation:**: The integration is clean, fast, and stable.
 
 ---
 
@@ -106,8 +140,12 @@
 </p>
 
 **Notes**: You can see all the details about our databse in **SUPABASE.md**
+Tables include:
+- `profiles` (user metadata)
+- `messages` (chat messages)
+- `reactions` (message reactions)
 
-**Self-Evaluation:**: [Your self-evaluation here]
+**Self-Evaluation:**: Database structured clearly with strong security.
 
 ### Row Level Security (RLS)
 
@@ -123,19 +161,24 @@
   <img src="../img/rlsReactions.png" alt="rlsReactions" width="800">
 </p>
 
-**Notes**: [Your notes here (optional)]
+**Notes**: 
 
-**Self-Evaluation:**: [Your self-evaluation here]
+Policies enforce that:
+- users can only read/write their own profile
+- users can only delete their own messages
+- reactions can only be written by the authenticated user
+
+**Self-Evaluation:**: RLS is correctly configured and fonctionnal.
 
 ### Server vs. Client Components
 
 *Identify one significant Server Component and one Client Component in your app.*
 
-**Server Component:** [File path, e.g., `src/app/dashboard/page.tsx`]
-    - *Why?* [e.g., "Directly fetches data from Supabase to ensure SEO and performance."]
+**Server Component:** `src/app/results/page.tsx`
+    - *Why?* Fetches F1 API data server-side for SEO, caching, and faster page load. Also avoids exposing API logic to the client.
 
-**Client Component:** [File path, e.g., `src/components/LikeButton.tsx`]
-    - *Why?* [e.g., "Needs access to `onClick` handlers and React state."]
+**Client Component:** `src/app/chat.tsx`
+    - *Why?* Requires React state, live updates, and event handlers for sending messages. Needs access to the Supabase client on the frontend.
 
 ---
 
@@ -147,7 +190,9 @@
 
 *What is the technically most difficult or most polished feature you built?*
 
-Maxime Sourdin: For me, the most polished and technically challenging feature I built is the user account management system, particularly the account deletion functionality, which is securely handled through a custom Supabase Edge Function.
+Maxime Sourdin: 
+
+For me, the most polished and technically challenging feature I built is the user account management system, particularly the account deletion functionality, which is securely handled through a custom Supabase Edge Function.
 
 Grégoire Marchal: 
 
@@ -158,7 +203,9 @@ Working with Docker was particularly difficult at first, and I struggled quite a
 
 *If you had more time, what would you add or improve in your project?*
 
-Maxime Sourdin: If we had more time I would add a page to bet on drivers each race week-end.
+Maxime Sourdin: 
+
+If we had more time, I would add a page to bet on drivers each race weekend and compare predictions between users.
 
 Grégoire Marchal: 
 
@@ -168,7 +215,9 @@ If I had more time, I would turn the website into a 3D immersive experience.
 
 *What did you enjoy about this course? What could be improved for next year?*
 
-Maxime Sourdin: [Your answer here]
+Maxime Sourdin: 
+
+I really enjoyed the Monday sessions conducted in an interview-style format. Even though we have oral exams, presenting a project as if it were a job interview is a great exercise for the future and very instructive. As for the lessons themselves, they were very clear and well-structured. The only point I would improve is including more coding examples alongside the concepts taught in class, for instance, showing how to integrate or implement specific functions in practice.
 
 Grégoire Marchal: 
 
