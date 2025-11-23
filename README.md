@@ -46,7 +46,7 @@
 
 ---
 
-## Prerequisites if you want to run it localy
+## Prerequisites if you want to run it locally
 
 ### You must have Node.js and npm. If you don't have them follow the following steps.
 
@@ -71,6 +71,18 @@ cd ./client/
 npm install
 ```
 
+#### Create a file **.env.local**:
+Go in the client folder
+```bash
+cd ./client/
+```
+Create a new file .env.local with the following informations: 
+
+```text
+NEXT_PUBLIC_SUPABASE_URL=<https://supabase_url>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<Public_Key>
+```
+
 ## Usage instructions
 
 ### Start the server
@@ -84,6 +96,10 @@ npm run dev
 ```
 
 The server will run at: [http://localhost:3000](http://localhost:3000)
+
+### Run locally with Docker
+You can also run the project with **docker**.
+Follow the step on the **Docker.md** in the folder `supabase`
 
 ## Deployment
 
