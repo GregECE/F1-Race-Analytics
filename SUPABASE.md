@@ -41,11 +41,11 @@ The `messages` table stores all messages sent by users. It also supports replies
 
 | Column       | Type                          | Constraints                                | Description |
 |--------------|-------------------------------|--------------------------------------------|-------------|
-| `id`         | bigint                        | PK, GENERATED ALWAYS AS IDENTITY           | Unique message ID |
+| `id`         | integer                        | PK, GENERATED ALWAYS AS IDENTITY           | Unique message ID |
 | `user_id`    | uuid                          | FK → `auth.users(id)`                       | User who sent the message |
 | `content`    | text                          | NOT NULL, CHECK (non-empty content)        | Message text |
 | `created_at` | timestamp with time zone      | DEFAULT now()                              | Message creation date |
-| `parent_id`  | bigint                        | FK → `messages(id)`                        | Parent message ID for replies |
+| `parent_id`  | integer                        | FK → `messages(id)`                        | Parent message ID for replies |
 
 **Notes**:  
 - Messages can be standalone or replies (`parent_id`).  
@@ -59,14 +59,13 @@ The `reactions` table allows users to react to messages with emojis.
 
 | Column       | Type   | Constraints                         | Description |
 |--------------|--------|-------------------------------------|-------------|
-| `id`         | bigint | PK, GENERATED ALWAYS AS IDENTITY    | Unique reaction ID |
-| `message_id` | bigint | FK → `messages(id)`                  | ID of the message being reacted to |
+| `id`         | integer | PK, GENERATED ALWAYS AS IDENTITY    | Unique reaction ID |
+| `message_id` | integer | FK → `messages(id)`                  | ID of the message being reacted to |
 | `user_id`    | uuid   | FK → `auth.users(id)`                | User who reacted |
-| `emoji`      | text   | NOT NULL, CHECK (≤4 characters)     | Emoji used for reaction |
+| `emoji`      | text   | NOT NULL     | Emoji used for reaction |
 
 **Notes**:  
 - Each reaction is associated with a specific message and user.  
-- Emojis are limited to 4 characters.
 
 ---
 
@@ -90,7 +89,7 @@ The `reactions` table allows users to react to messages with emojis.
 
 - Primary keys (`PK`) ensure unique records.  
 - Foreign keys (`FK`) maintain consistency between tables and authentication.  
-- `CHECK` constraints prevent invalid values (empty content, overly long emoji, username too short).
+- `CHECK` constraints prevent invalid values (empty content, username too short).
 
 ---
 
