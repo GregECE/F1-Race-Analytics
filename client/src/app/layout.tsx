@@ -6,8 +6,8 @@ import type { Metadata } from "next";
 import QuoteFooter from "../../components/QuotesFooter";
 
 export const metadata: Metadata = {
-  title: "My Blog",
-  description: "My Blog for Lab4",
+  title: "F1 Race Analytics",
+  description: "Formula 1 analysis web platform",
 };
 
 export default function RootLayout({
